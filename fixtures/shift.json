@@ -1,0 +1,131 @@
+[
+  {
+    "command": "find-luggage",
+    "body": {
+      "area": "T2",
+      "at": 101,
+      "query": "blue backpack"
+    },
+    "expect": {
+      "state": "found",
+      "source": "east",
+      "watermark": 2,
+      "matches": [
+        {
+          "tag": "AC-19"
+        }
+      ]
+    },
+    "role": "viewer",
+    "capture": "02-primary-search",
+    "status": 200
+  },
+  {
+    "command": "replica-probe",
+    "body": {
+      "source": "east",
+      "at": 102,
+      "cursor": 2,
+      "up": 0
+    },
+    "expect": {
+      "state": "down"
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "find-luggage",
+    "body": {
+      "area": "T2",
+      "at": 103,
+      "query": "blue backpack"
+    },
+    "expect": {
+      "state": "unavailable",
+      "matches": []
+    },
+    "role": "viewer",
+    "capture": "03-gap-degradation",
+    "status": 200
+  },
+  {
+    "command": "accept-replication",
+    "body": {
+      "source": "west",
+      "sequence": 1,
+      "fingerprint": "215988b3943fb212958e8c2c40e27b71287d81cd9cac702854d14b597f9347d2"
+    },
+    "expect": {
+      "contiguous": 2
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "record-cutover",
+    "body": {
+      "area": "T2",
+      "at": 104
+    },
+    "expect": {
+      "status": "standby",
+      "source": "west",
+      "watermark": 2
+    },
+    "role": "operator",
+    "capture": "04-standby-receipt",
+    "status": 200
+  },
+  {
+    "command": "custody-visibility",
+    "body": {
+      "area": "T2",
+      "tag": "AC-19",
+      "action": "mask",
+      "reason": "owner_verification",
+      "at": 105
+    },
+    "expect": {
+      "error": "forbidden"
+    },
+    "role": "viewer",
+    "capture": null,
+    "status": 403
+  },
+  {
+    "command": "custody-visibility",
+    "body": {
+      "area": "T2",
+      "tag": "AC-19",
+      "action": "mask",
+      "reason": "owner_verification",
+      "at": 105
+    },
+    "expect": {
+      "visibility": "masked"
+    },
+    "role": "operator",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "find-luggage",
+    "body": {
+      "area": "T2",
+      "at": 105,
+      "query": "blue backpack"
+    },
+    "expect": {
+      "state": "no_match",
+      "source": "west",
+      "watermark": 2,
+      "matches": []
+    },
+    "role": "viewer",
+    "capture": "05-custody-mask",
+    "status": 200
+  }
+]

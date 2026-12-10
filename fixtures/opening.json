@@ -1,0 +1,93 @@
+[
+  {
+    "command": "register-area",
+    "body": {
+      "area": "T2",
+      "label": "Second terminal arrivals",
+      "fresh_seconds": 60,
+      "max_lag": 0
+    }
+  },
+  {
+    "command": "register-replica",
+    "body": {
+      "source": "east",
+      "area": "T2",
+      "priority": 0
+    }
+  },
+  {
+    "command": "register-replica",
+    "body": {
+      "source": "west",
+      "area": "T2",
+      "priority": 1
+    }
+  },
+  {
+    "command": "record-found-item",
+    "body": {
+      "area": "T2",
+      "sequence": 1,
+      "tag": "AC-19",
+      "category": "backpack",
+      "color": "blue",
+      "note": "Striped handle near gate E12",
+      "found_at": 75
+    }
+  },
+  {
+    "command": "record-found-item",
+    "body": {
+      "area": "T2",
+      "sequence": 2,
+      "tag": "AC-20",
+      "category": "coat",
+      "color": "black",
+      "note": "Wool coat left near belt 7",
+      "found_at": 85
+    }
+  },
+  {
+    "command": "accept-replication",
+    "body": {
+      "source": "east",
+      "sequence": 1,
+      "fingerprint": "215988b3943fb212958e8c2c40e27b71287d81cd9cac702854d14b597f9347d2"
+    }
+  },
+  {
+    "command": "accept-replication",
+    "body": {
+      "source": "east",
+      "sequence": 2,
+      "fingerprint": "bf254f13dfdf4cbd8e70782ace7fb9c4b5d0b829e58730da1463d5e15f313e1d"
+    }
+  },
+  {
+    "command": "accept-replication",
+    "body": {
+      "source": "west",
+      "sequence": 2,
+      "fingerprint": "bf254f13dfdf4cbd8e70782ace7fb9c4b5d0b829e58730da1463d5e15f313e1d"
+    }
+  },
+  {
+    "command": "replica-probe",
+    "body": {
+      "source": "east",
+      "at": 100,
+      "cursor": 2,
+      "up": 1
+    }
+  },
+  {
+    "command": "replica-probe",
+    "body": {
+      "source": "west",
+      "at": 100,
+      "cursor": 2,
+      "up": 1
+    }
+  }
+]
