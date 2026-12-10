@@ -1,5 +1,5 @@
 """Connect authenticated command names to the service's domain operations."""
-from domain import sources, ledger, routing, holds, finding
+from domain import sources, ledger, routing, holds, finding, tickets
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -29,6 +29,9 @@ OPERATIONS = {
     'luggage-queue-load': (finding.load, TEAM),
     'luggage-interval-load': (finding.interval_load, TEAM),
     'preview-luggage-query': (finding.describe_request, ALL),
+    'open-finding-ticket': (tickets.open_ticket, TEAM),
+    'finding-ticket': (tickets.show, ALL),
+    'finding-ticket-ledger': (tickets.ledger, TEAM),
 }
 
 NO_REPLAY = frozenset(['area-policy',
@@ -51,4 +54,6 @@ NO_REPLAY = frozenset(['area-policy',
  'find-luggage',
  'luggage-queue-load',
  'luggage-interval-load',
- 'preview-luggage-query'])
+ 'preview-luggage-query',
+ 'finding-ticket',
+ 'finding-ticket-ledger'])

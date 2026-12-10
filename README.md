@@ -11,7 +11,7 @@ python3 -m app --database ./data/service.sqlite3 call find-luggage --body '{"are
 python3 -m unittest -v
 ```
 
-Demo 使用临时数据库，逐步打印 JSON 请求决策。`seed` 只安装一次开班样例。日常值班动作、异常状态和恢复办法见 [业务手册](docs/business-workflow.md) 与 [决策说明](docs/decision-explanations.md)。
+Demo 使用临时数据库，逐步打印 JSON 请求决策。`seed` 只安装一次开班样例。日常值班动作、异常状态和恢复办法见 [业务手册](docs/business-workflow.md) 与 [决策说明](docs/decision-explanations.md)。双签寻物单的配对、原号重试与对账规则见 [寻物单说明](docs/finding-tickets.md)。
 
 ```sh
 docker compose up -d --build --wait
@@ -39,6 +39,7 @@ domain/             业务命令、状态和决策
 │  ├─ routing.py  切流决策与预警
 │  ├─ holds.py  保管处展示遮罩
 │  ├─ finding.py  寻物命中与审查
+│  ├─ tickets.py  双签寻物单与在架对账
 fixtures/           开班记录和逐步演示请求
 tests/              各模块业务规则和持久化回归测试
 docs/               界面契约、业务运维及恢复说明
